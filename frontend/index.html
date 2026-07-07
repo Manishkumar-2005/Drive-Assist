@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveAssist - On-Demand Driver Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="bi bi-car-front-fill me-2"></i>DriveAssist
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features" onclick="scrollToSection('features')">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services" onclick="scrollToSection('services')">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works" onclick="scrollToSection('how-it-works')">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials" onclick="scrollToSection('testimonials')">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2" id="authButtons">
+                    <button class="btn btn-outline-light" onclick="showPage('user-login')">User Login</button>
+                    <button class="btn btn-outline-light" onclick="showPage('driver-login')">Driver Login</button>
+                    <button class="btn btn-gradient" onclick="showPage('user-register')">Sign Up</button>
+                </div>
+                <div class="d-flex gap-2 d-none" id="userMenu">
+                    <div class="dropdown">
+                        <button class="btn btn-dropdown dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i><span id="userName">User</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showPage('user-dashboard')"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showPage('user-profile')"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 d-none" id="driverMenu">
+                    <div class="dropdown">
+                        <button class="btn btn-dropdown dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i><span id="driverName">Driver</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showPage('driver-dashboard')"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showPage('driver-profile')"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 d-none" id="adminMenu">
+                    <div class="dropdown">
+                        <button class="btn btn-dropdown dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-shield-check me-1"></i>Admin
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showPage('admin-dashboard')"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="mainContent">
+        <!-- Homepage -->
+        <div id="page-home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-bg"></div>
+                <div class="container">
+                    <div class="row align-items-center min-vh-100">
+                        <div class="col-lg-6">
+                            <span class="badge badge-hero mb-3">Trusted by 50,000+ Users</span>
+                            <h1 class="hero-title">Professional Drivers at Your Service</h1>
+                            <p class="hero-subtitle">Need someone to drive your car? We connect you with verified, professional drivers. Whether you're busy, had a drink, or need temporary assistance - we've got you covered.</p>
+                            <div class="d-flex gap-3 flex-wrap">
+                                <button class="btn btn-hero btn-lg" onclick="showPage('user-register')">
+                                    <i class="bi bi-car-front me-2"></i>Book a Driver
+                                </button>
+                                <button class="btn btn-outline-hero btn-lg" onclick="showPage('driver-register')">
+                                    <i class="bi bi-person-plus me-2"></i>Become a Driver
+                                </button>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">50K+</span>
+                                    <span class="stat-label">Happy Users</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">10K+</span>
+                                    <span class="stat-label">Professional Drivers</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">100K+</span>
+                                    <span class="stat-label">Rides Completed</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div class="hero-image-container">
+                                <img src="https://images.pexels.com/photos/239970/pexels-photo-239970.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Professional Driver" class="hero-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="features-section py-section">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="section-badge">Why Choose Us</span>
+                        <h2 class="section-title">Designed for Your Convenience</h2>
+                        <p class="section-subtitle">We provide a seamless experience from booking to drop-off</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                                <h4>Quick Booking</h4>
+                                <p>Book a driver in under 2 minutes. Our smart system matches you instantly.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+                                <h4>Verified Drivers</h4>
+                                <p>All drivers undergo thorough background checks and license verification.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+                                <h4>Live Tracking</h4>
+                                <p>Track your driver in real-time and get ETA updates on the go.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-cash-stack"></i>
+                                </div>
+                                <h4>Transparent Pricing</h4>
+                                <p>Know the fare upfront. No hidden charges, no surprises.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <h4>Rated Drivers</h4>
+                                <p>Top-rated drivers with excellent track records ensure quality service.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-headset"></i>
+                                </div>
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer support for all your queries.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <h4>Easy Communication</h4>
+                                <p>In-app chat and call features to connect with your driver.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </div>
+                                <h4>SOS Button</h4>
+                                <p>Emergency assistance at your fingertips for safe travels.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="services-section py-section bg-light">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="section-badge">Our Services</span>
+                        <h2 class="section-title">Solutions for Every Situation</h2>
+                        <p class="section-subtitle">Flexible driver services tailored to your needs</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photos/7545220/pexels-photo-7545220.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Office Driver">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-briefcase me-2"></i>Office Pickups</h4>
+                                    <p>Busy in meetings? Let our driver take your car to the service center or anywhere you need.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photos/1222241/pexels-photo-1222241.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Party Night">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-cup-straw me-2"></i>After Party</h4>
+                                    <p>Had a drink? Our sober driver gets you and your car home safely.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photos/8349635/pexels-photo-8349635.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Senior Driver">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-heart me-2"></i>Senior Assistance</h4>
+                                    <p>Elderly parents need a ride? Our patient drivers provide caring service.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photos/8749151/pexels-photo-8749151.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Emergency">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-ambulance me-2"></i>Emergency Driver</h4>
+                                    <p>Last-minute medical appointments? We'll get you there on time.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photos/3913025/pexels-photo-3913025.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Valet">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-car valet me-2"></i>Temporary Driver</h4>
+                                    <p>Need a driver for a day or a week? Book for any duration.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="service-card">
+                                <div class="service-image">
+                                    <img src="https://images.pexels.com/photo-1449965408869-eaa3f722e40d.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Airport">
+                                </div>
+                                <div class="service-content">
+                                    <h4><i class="bi bi-airplane me-2"></i>Airport Transfer</h4>
+                                    <p>Going on vacation? Let us drive you and your car to the airport.</p>
+                                    <a href="#" class="service-link" onclick="showPage('user-register')">Book Now <i class="bi bi-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="how-section py-section">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="section-badge">Process</span>
+                        <h2 class="section-title">How It Works</h2>
+                        <p class="section-subtitle">Get a driver in 4 simple steps</p>
+                    </div>
+                    <div class="row g-4 justify-content-center">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="step-card">
+                                <div class="step-number">1</div>
+                                <div class="step-icon">
+                                    <i class="bi bi-phone-flip"></i>
+                                </div>
+                                <h4>Book Online</h4>
+                                <p>Enter pickup, drop location, date, time, and purpose on our app or website.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="step-card">
+                                <div class="step-number">2</div>
+                                <div class="step-icon">
+                                    <i class="bi bi-person-check"></i>
+                                </div>
+                                <h4>Driver Assigned</h4>
+                                <p>Our smart algorithm instantly assigns the nearest verified driver.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="step-card">
+                                <div class="step-number">3</div>
+                                <div class="step-icon">
+                                    <i class="bi bi-car-front"></i>
+                                </div>
+                                <h4>Driver Arrives</h4>
+                                <p>Track your driver in real-time. Share OTP to begin your ride.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="step-card">
+                                <div class="step-number">4</div>
+                                <div class="step-icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <h4>Ride Complete</h4>
+                                <p>Reach safely, pay conveniently, and rate your experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section id="testimonials" class="testimonials-section py-section bg-light">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="section-badge">Testimonials</span>
+                        <h2 class="section-title">What Our Users Say</h2>
+                        <p class="section-subtitle">Real experiences from real people</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">"DriveAssist saved me after a late office party. The driver was professional and got me and my BMW home safely. Highly recommended!"</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Rahul">
+                                    <div>
+                                        <strong>Rahul Sharma</strong>
+                                        <span>Business Owner</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">"My father is 75 and doesn't drive anymore. DriveAssist drivers are patient and caring. He loves his weekly visits now!"</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Priya">
+                                    <div>
+                                        <strong>Priya Patel</strong>
+                                        <span>Software Engineer</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="testimonial-card">
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                                <p class="testimonial-text">"As a driver, I've earned consistently and found great clients. The platform is easy to use and payment is always on time."</p>
+                                <div class="testimonial-author">
+                                    <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Amit">
+                                    <div>
+                                        <strong>Amit Verma</strong>
+                                        <span>Driver, Mumbai</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section py-section">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-6">
+                            <span class="section-badge">Get in Touch</span>
+                            <h2 class="section-title">Contact Us</h2>
+                            <p class="mb-4">Have questions or feedback? We'd love to hear from you.</p>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    <div>
+                                        <strong>Address</strong>
+                                        <span>123 Business Park, Tech City, India - 400001</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-telephone-fill"></i>
+                                    <div>
+                                        <strong>Phone</strong>
+                                        <span>+91 1800-123-4567</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="bi bi-envelope-fill"></i>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <span>support@drivassist.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="social-links mt-4">
+                                <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="contact-form-card">
+                                <form id="contactForm" onsubmit="submitContact(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" class="form-control" name="name" required placeholder="Your Name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" name="email" required placeholder="your@email.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Subject</label>
+                                        <input type="text" class="form-control" name="subject" required placeholder="How can we help?">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Message</label>
+                                        <textarea class="form-control" name="message" rows="4" required placeholder="Tell us more..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-gradient w-100">Send Message <i class="bi bi-send ms-2"></i></button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer-section">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="footer-brand">
+                                <h3><i class="bi bi-car-front-fill me-2"></i>DriveAssist</h3>
+                                <p>Your trusted partner for professional driver services. Safe, reliable, and convenient.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <h5>Quick Links</h5>
+                            <ul>
+                                <li><a href="#features" onclick="scrollToSection('features')">Features</a></li>
+                                <li><a href="#services" onclick="scrollToSection('services')">Services</a></li>
+                                <li><a href="#how-it-works" onclick="scrollToSection('how-it-works')">How It Works</a></li>
+                                <li><a href="#testimonials" onclick="scrollToSection('testimonials')">Testimonials</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <h5>For Users</h5>
+                            <ul>
+                                <li><a href="#" onclick="showPage('user-register')">Register</a></li>
+                                <li><a href="#" onclick="showPage('user-login')">Login</a></li>
+                                <li><a href="#">FAQs</a></li>
+                                <li><a href="#">Pricing</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <h5>For Drivers</h5>
+                            <ul>
+                                <li><a href="#" onclick="showPage('driver-register')">Register as Driver</a></li>
+                                <li><a href="#" onclick="showPage('driver-login')">Driver Login</a></li>
+                                <li><a href="#">Driver Guide</a></li>
+                                <li><a href="#">Earnings</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2">
+                            <h5>Legal</h5>
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms of Service</a></li>
+                                <li><a href="#">Refund Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr class="footer-divider">
+                    <div class="footer-bottom">
+                        <p>&copy; 2024 DriveAssist. All rights reserved.</p>
+                        <p>Made with <i class="bi bi-heart-fill text-danger"></i> for safe travels</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- User Login Page -->
+        <div id="page-user-login" class="page">
+            <div class="auth-page">
+                <div class="container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2><i class="bi bi-person-circle me-2"></i>User Login</h2>
+                            <p>Welcome back! Please login to your account.</p>
+                        </div>
+                        <form id="userLoginForm" onsubmit="userLogin(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" name="email" required placeholder="your@email.com">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" name="password" required placeholder="Enter password">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4">
+                                <label class="form-check">
+                                    <input type="checkbox" class="form-check-input"> Remember me
+                                </label>
+                                <a href="#" class="link-forgot">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">Login <i class="bi bi-arrow-right ms-2"></i></button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" onclick="showPage('user-register')">Register Now</a></p>
+                            <p class="mt-2"><a href="#" onclick="showPage('driver-login')">Driver Login</a> | <a href="#" onclick="showPage('admin-login')">Admin Login</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Register Page -->
+        <div id="page-user-register" class="page">
+            <div class="auth-page">
+                <div class="container">
+                    <div class="auth-card auth-card-lg">
+                        <div class="auth-header">
+                            <h2><i class="bi bi-person-plus me-2"></i>Create Account</h2>
+                            <p>Join DriveAssist and book professional drivers instantly.</p>
+                        </div>
+                        <form id="userRegisterForm" onsubmit="userRegister(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" required placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" required placeholder="10-digit number">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" name="email" required placeholder="your@email.com">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" name="password" required placeholder="Min 6 characters">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" name="confirmPassword" required placeholder="Re-enter password">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address (Optional)</label>
+                                <textarea class="form-control" name="address" rows="2" placeholder="Your address"></textarea>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input type="checkbox" class="form-check-input" required>
+                                <label class="form-check-label">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">Create Account <i class="bi bi-check-circle ms-2"></i></button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" onclick="showPage('user-login')">Login Here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Login Page -->
+        <div id="page-driver-login" class="page">
+            <div class="auth-page">
+                <div class="container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2><i class="bi bi-truck me-2"></i>Driver Login</h2>
+                            <p>Welcome back, Driver! Login to manage your rides.</p>
+                        </div>
+                        <form id="driverLoginForm" onsubmit="driverLogin(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" name="email" required placeholder="your@email.com">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" name="password" required placeholder="Enter password">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">Login <i class="bi bi-arrow-right ms-2"></i></button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" onclick="showPage('driver-register')">Register as Driver</a></p>
+                            <p class="mt-2"><a href="#" onclick="showPage('user-login')">User Login</a> | <a href="#" onclick="showPage('admin-login')">Admin Login</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Register Page -->
+        <div id="page-driver-register" class="page">
+            <div class="auth-page">
+                <div class="container">
+                    <div class="auth-card auth-card-lg">
+                        <div class="auth-header">
+                            <h2><i class="bi bi-person-badge me-2"></i>Become a Driver</h2>
+                            <p>Join our team of professional drivers and start earning.</p>
+                        </div>
+                        <form id="driverRegisterForm" onsubmit="driverRegister(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" required placeholder="Your Full Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" required placeholder="10-digit number">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" name="email" required placeholder="your@email.com">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" name="password" required placeholder="Min 6 characters">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" name="confirmPassword" required placeholder="Re-enter password">
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                            <h5 class="mb-3">Vehicle Details</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">License Number</label>
+                                    <input type="text" class="form-control" name="license_number" required placeholder="Driving license number">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Type</label>
+                                    <select class="form-select" name="vehicle_type" required>
+                                        <option value="">Select type</option>
+                                        <option value="sedan">Sedan</option>
+                                        <option value="suv">SUV</option>
+                                        <option value="hatchback">Hatchback</option>
+                                        <option value="luxury">Luxury</option>
+                                        <option value="van">Van</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Number</label>
+                                    <input type="text" class="form-control" name="vehicle_number" required placeholder="e.g., MH01AB1234">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Service Area</label>
+                                    <input type="text" class="form-control" name="service_area" required placeholder="City or area you serve">
+                                </div>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input type="checkbox" class="form-check-input" required>
+                                <label class="form-check-label">I agree to the <a href="#">Driver Terms</a> and <a href="#">Privacy Policy</a></label>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">Register as Driver <i class="bi bi-check-circle ms-2"></i></button>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Already a driver? <a href="#" onclick="showPage('driver-login')">Login Here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Page -->
+        <div id="page-admin-login" class="page">
+            <div class="auth-page">
+                <div class="container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <h2><i class="bi bi-shield-lock me-2"></i>Admin Login</h2>
+                            <p>Administrator access only.</p>
+                        </div>
+                        <form id="adminLoginForm" onsubmit="adminLogin(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control" name="email" required placeholder="admin@drivassist.com">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                    <input type="password" class="form-control" name="password" required placeholder="Enter password">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100 btn-lg">Admin Login <i class="bi bi-arrow-right ms-2"></i></button>
+                        </form>
+                        <div class="auth-footer">
+                            <p><a href="#" onclick="showPage('user-login')">User Login</a> | <a href="#" onclick="showPage('driver-login')">Driver Login</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="page-user-dashboard" class="page">
+            <div class="dashboard-page">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="dashboard-header">
+                                <div>
+                                    <h1><i class="bi bi-speedometer2 me-2"></i>User Dashboard</h1>
+                                    <p>Welcome back, <span id="userDashboardName">User</span>!</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-gradient btn-lg" onclick="showPage('user-book')">
+                                        <i class="bi bi-plus-circle me-2"></i>Book a Driver
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <!-- Stats Cards -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-primary">
+                                <div class="stat-icon"><i class="bi bi-car-front"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="userTotalBookings">0</h3>
+                                    <p>Total Bookings</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-success">
+                                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="userCompletedRides">0</h3>
+                                    <p>Completed Rides</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-warning">
+                                <div class="stat-icon"><i class="bi bi-clock"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="userPendingRides">0</h3>
+                                    <p>Pending Rides</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-danger">
+                                <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="userCancelledRides">0</h3>
+                                    <p>Cancelled</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-lg-8">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-list-ul me-2"></i>Recent Bookings</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="userBookingsList" class="bookings-list">
+                                        <p class="text-muted">Loading bookings...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-bell me-2"></i>Notifications</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="userNotificationsList" class="notifications-list">
+                                        <p class="text-muted">Loading notifications...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Book Driver Page -->
+        <div id="page-user-book" class="page">
+            <div class="dashboard-page">
+                <div class="container">
+                    <div class="booking-container">
+                        <div class="booking-header">
+                            <h2><i class="bi bi-car-front-fill me-2"></i>Book a Driver</h2>
+                            <p>Fill in the details below and we'll assign a driver instantly.</p>
+                        </div>
+                        <form id="bookingForm" onsubmit="createBooking(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label"><i class="bi bi-geo-alt me-2"></i>Pickup Location</label>
+                                    <input type="text" class="form-control form-control-lg" name="pickup_location" required placeholder="Enter pickup address">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label"><i class="bi bi-geo-alt-fill me-2"></i>Drop Location</label>
+                                    <input type="text" class="form-control form-control-lg" name="drop_location" required placeholder="Enter drop address">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label"><i class="bi bi-calendar me-2"></i>Booking Date</label>
+                                    <input type="date" class="form-control form-control-lg" name="booking_date" required>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label"><i class="bi bi-clock me-2"></i>Booking Time</label>
+                                    <input type="time" class="form-control form-control-lg" name="booking_time" required>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label"><i class="bi bi-car me-2"></i>Vehicle Type</label>
+                                    <select class="form-select form-select-lg" name="vehicle_type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="sedan">Sedan</option>
+                                        <option value="suv">SUV</option>
+                                        <option value="hatchback">Hatchback</option>
+                                        <option value="luxury">Luxury</option>
+                                        <option value="van">Van</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label"><i class="bi bi-info-circle me-2"></i>Booking Purpose</label>
+                                    <select class="form-select form-select-lg" name="booking_purpose" required>
+                                        <option value="">Select Purpose</option>
+                                        <option value="office">Office Pickups</option>
+                                        <option value="after-party">After Party</option>
+                                        <option value="senior-assist">Senior Assistance</option>
+                                        <option value="emergency">Emergency</option>
+                                        <option value="airport">Airport Transfer</option>
+                                        <option value="temporary">Temporary Driver</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <br>
+                                    <div class="quick-book">
+                                        <small class="text-muted">Quick select:</small>
+                                        <div class="mt-2">
+                                            <span class="quick-time" onclick="setQuickTime('now')">Now</span>
+                                            <span class="quick-time" onclick="setQuickTime('1h')">+1hr</span>
+                                            <span class="quick-time" onclick="setQuickTime('2h')">+2hr</span>
+                                            <span class="quick-time" onclick="setQuickTime('tomorrow')">Tomorrow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label"><i class="bi bi-chat-text me-2"></i>Additional Notes (Optional)</label>
+                                <textarea class="form-control" name="additional_notes" rows="3" placeholder="Any special instructions..."></textarea>
+                            </div>
+                            <div class="booking-footer">
+                                <button type="button" class="btn btn-outline-secondary btn-lg" onclick="showPage('user-dashboard')">Cancel</button>
+                                <button type="submit" class="btn btn-gradient btn-lg"><i class="bi bi-check-circle me-2"></i>Book Driver</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Profile Page -->
+        <div id="page-user-profile" class="page">
+            <div class="dashboard-page">
+                <div class="container">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="userProfileAvatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="userProfileName">User Name</h2>
+                                <p id="userProfileEmail">user@email.com</p>
+                            </div>
+                        </div>
+                        <form id="userProfileForm" onsubmit="updateUserProfile(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" placeholder="Phone Number">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" name="address" rows="3" placeholder="Your Address"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gradient">Update Profile <i class="bi bi-check ms-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Dashboard -->
+        <div id="page-driver-dashboard" class="page">
+            <div class="dashboard-page">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="dashboard-header">
+                                <div>
+                                    <h1><i class="bi bi-truck me-2"></i>Driver Dashboard</h1>
+                                    <p>Welcome back, <span id="driverDashboardName">Driver</span>!</p>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <select class="form-select" id="driverStatusSelect" onchange="updateDriverStatus()">
+                                        <option value="available">Available</option>
+                                        <option value="busy">Busy</option>
+                                        <option value="offline">Offline</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-primary">
+                                <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="driverEarnings">0</h3>
+                                    <p>Today's Earnings</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-success">
+                                <div class="stat-icon"><i class="bi bi-car-front"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="driverTotalRides">0</h3>
+                                    <p>Total Rides</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-warning">
+                                <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="driverRating">0.0</h3>
+                                    <p>Rating</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-danger">
+                                <div class="stat-icon"><i class="bi bi-assigned-rides"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="driverAssignedRides">0</h3>
+                                    <p>Assigned Rides</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-lg-8">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-list-ul me-2"></i>Assigned Rides</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="driverAssignedList" class="bookings-list">
+                                        <p class="text-muted">No assigned rides</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-bell me-2"></i>Notifications</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="driverNotificationsList" class="notifications-list">
+                                        <p class="text-muted">No notifications</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Driver Profile Page -->
+        <div id="page-driver-profile" class="page">
+            <div class="dashboard-page">
+                <div class="container">
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="driverProfileAvatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="driverProfileName">Driver Name</h2>
+                                <p id="driverProfileEmail">driver@email.com</p>
+                                <span class="badge bg-success" id="driverProfileStatus">Available</span>
+                            </div>
+                        </div>
+                        <form id="driverProfileForm" onsubmit="updateDriverProfile(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" placeholder="Phone Number">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">License Number</label>
+                                    <input type="text" class="form-control" name="license_number" placeholder="License Number">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Number</label>
+                                    <input type="text" class="form-control" name="vehicle_number" placeholder="Vehicle Number">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Vehicle Type</label>
+                                    <select class="form-select" name="vehicle_type">
+                                        <option value="sedan">Sedan</option>
+                                        <option value="suv">SUV</option>
+                                        <option value="hatchback">Hatchback</option>
+                                        <option value="luxury">Luxury</option>
+                                        <option value="van">Van</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Service Area</label>
+                                    <input type="text" class="form-control" name="service_area" placeholder="Service Area">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" name="address" rows="3" placeholder="Your Address"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gradient">Update Profile <i class="bi bi-check ms-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="page-admin-dashboard" class="page">
+            <div class="dashboard-page admin-dashboard">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="dashboard-header">
+                                <div>
+                                    <h1><i class="bi bi-shield-check me-2"></i>Admin Dashboard</h1>
+                                    <p>Platform overview and management</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-primary">
+                                <div class="stat-icon"><i class="bi bi-people"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminTotalUsers">0</h3>
+                                    <p>Total Users</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-success">
+                                <div class="stat-icon"><i class="bi bi-truck"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminTotalDrivers">0</h3>
+                                    <p>Total Drivers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-warning">
+                                <div class="stat-icon"><i class="bi bi-car-front"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminTotalBookings">0</h3>
+                                    <p>Total Bookings</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="stat-card stat-card-danger">
+                                <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminRevenue">0</h3>
+                                    <p>Total Revenue</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-lg-4">
+                            <div class="stat-card stat-card-info">
+                                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminActiveDrivers">0</h3>
+                                    <p>Active Drivers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="stat-card stat-card-secondary">
+                                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminBusyDrivers">0</h3>
+                                    <p>Busy Drivers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="stat-card stat-card-dark">
+                                <div class="stat-icon"><i class="bi bi-graph-up"></i></div>
+                                <div class="stat-info">
+                                    <h3 id="adminCompletedRides">0</h3>
+                                    <p>Completed Rides</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-3">
+                        <div class="col-lg-6">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-people me-2"></i>Recent Users</h5>
+                                    <button class="btn btn-sm btn-outline-light" onclick="loadAdminUsers()">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="adminUsersList" class="admin-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-truck me-2"></i>Recent Drivers</h5>
+                                    <button class="btn btn-sm btn-outline-light" onclick="loadAdminDrivers()">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="adminDriversList" class="admin-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-2">
+                        <div class="col-12">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5><i class="bi bi-list-check me-2"></i>Recent Bookings</h5>
+                                    <button class="btn btn-sm btn-outline-light" onclick="loadAdminBookings()">View All</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-dark table-hover" id="adminBookingsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>User</th>
+                                                    <th>Driver</th>
+                                                    <th>Pickup</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <i class="bi bi-bell me-2"></i>
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="spinner-grow text-light" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div class="modal fade" id="bookingDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-info-circle me-2"></i>Booking Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookingDetailsContent"></div>
+                <div class="modal-footer" id="bookingDetailsFooter"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
